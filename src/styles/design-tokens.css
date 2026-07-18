@@ -1,0 +1,46 @@
+:root {
+  --color-terracotta: #c84b31;
+  --color-terracotta-dark: #8f2f21;
+  --color-turquoise: #1982c4;
+  --color-turquoise-dark: #0e5f94;
+  --color-gold: #e0a96d;
+  --color-ivory: #fdfbf7;
+  --color-paper: #ffffff;
+  --color-ink: #25221f;
+  --color-muted: #6f6963;
+  --color-border: rgba(66, 48, 37, 0.14);
+  --color-night: #12151c;
+  --font-heading: "Outfit", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --shadow-sm: 0 6px 18px rgba(65, 43, 29, 0.08);
+  --shadow-md: 0 16px 40px rgba(65, 43, 29, 0.14);
+  --shadow-lg: 0 28px 70px rgba(30, 23, 18, 0.2);
+  --glass-background: rgba(255, 255, 255, 0.72);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.42);
+  --glass-blur: blur(14px);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --max-width: 1280px;
+  --transition: 220ms ease;
+  color: var(--color-ink);
+  background: var(--color-ivory);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ivory: #12151c;
+    --color-paper: #1b2029;
+    --color-ink: #f7f1e8;
+    --color-muted: #b9b2a9;
+    --color-border: rgba(255, 255, 255, 0.12);
+    --glass-background: rgba(27, 32, 41, 0.76);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.12);
+    color-scheme: dark;
+  }
+}

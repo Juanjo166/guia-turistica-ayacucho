@@ -1,0 +1,45 @@
+{
+  "name": "guia-turistica-ayacucho",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.config.js",
+    "test:components": "vitest run --config vitest.components.config.js",
+    "test:integration": "vitest run --config vitest.integration.config.js && node tests/liveSupabaseQuality.mjs --allow-configured-project",
+    "test:e2e": "playwright test --project=chromium",
+    "test:e2e:all": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:smoke:production": "playwright test --config=playwright.production.config.js --project=chromium",
+    "test:coverage": "vitest run --coverage",
+    "test:traceability": "node scripts/verify-traceability.mjs",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "quality": "npm run test:traceability && npm test && npm run test:integration && npm run test:e2e && npm run test:coverage && npm run lint && npm run build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.0",
+    "leaflet": "^1.9.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@vitest/coverage-v8": "^4.1.10",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.71.0",
+    "vite": "^8.1.1",
+    "vitest": "^4.1.10"
+  }
+}
