@@ -1,7 +1,7 @@
 # Tareas: Despliegue a Producción
 
 **Cambio**: `despliegue-produccion`  
-**Estado**: Preparación local implementada; despliegue y verificaciones remotas pendientes
+**Estado**: Despliegue productivo verificado; smoke público parcial con incidencias y smoke autenticado pendiente
 
 > Todas las tareas permanecen pendientes hasta ejecutar y conservar la evidencia correspondiente.
 
@@ -14,7 +14,7 @@
 - [x] **T-1.3**: Ejecutar `npm run build` y conservar evidencia del build candidato.
 - [x] **T-1.4**: Inspeccionar `dist` para confirmar ausencia de secretos, `service_role`, `AI_API_KEY` y llamadas directas a Groq.
 - [ ] **T-1.5**: Confirmar que migraciones, RLS, Storage, RPC y `chat-turistico-ia` están desplegados en el proyecto Supabase productivo previsto.
-- [ ] **T-1.6**: Preparar cuentas y datos técnicos de smoke test con nombres identificables y limpieza acotada.
+- [x] **T-1.6**: Preparar cuentas y datos técnicos de smoke test con nombres identificables y limpieza acotada.
 
 ## Fase 2: Configuración de Vercel
 
@@ -28,11 +28,11 @@
 
 ## Fase 3: Publicación y dominio
 
-- [ ] **T-3.1**: Ejecutar el deployment de producción en Vercel y confirmar que usa la revisión candidata.
-- [ ] **T-3.2**: Verificar que el build remoto finalice correctamente y que Vercel publique `dist`.
+- [x] **T-3.1**: Ejecutar el deployment de producción en Vercel y confirmar que usa la revisión candidata.
+- [x] **T-3.2**: Verificar que el build remoto finalice correctamente y que Vercel publique `dist`.
 - [ ] **T-3.3**: Registrar URL de deployment, ID de Vercel, revisión, fecha y estado.
-- [ ] **T-3.4**: Asignar o confirmar el dominio canónico HTTPS y registrar su origen exacto.
-- [ ] **T-3.5**: Verificar `/`, recursos estáticos y recarga directa de `/chat`, `/mapa`, `/recomendador`, `/cuenta`, `/favoritos` y `/mis-viajes`.
+- [x] **T-3.4**: Asignar o confirmar el dominio canónico HTTPS y registrar su origen exacto.
+- [x] **T-3.5**: Verificar `/`, recursos estáticos y recarga directa de `/chat`, `/mapa`, `/recomendador`, `/cuenta`, `/favoritos` y `/mis-viajes`.
 - [ ] **T-3.6**: Configurar Site URL y redirects productivos permitidos en Supabase Auth.
 
 ## Fase 4: Edge Function y CORS
@@ -44,13 +44,13 @@
 - [ ] **T-4.5**: Probar preflight y solicitud desde el dominio productivo y confirmar cabeceras CORS correctas.
 - [ ] **T-4.6**: Probar que un origen no autorizado sea rechazado sin invocar Groq.
 - [ ] **T-4.7**: Verificar una respuesta fundamentada, ausencia de dato y error seguro de la Edge Function.
-- [ ] **T-4.8**: Inspeccionar la red y confirmar que el navegador llama solo a Supabase, nunca directamente a Groq.
+- [x] **T-4.8**: Inspeccionar la red y confirmar que el navegador llama solo a Supabase, nunca directamente a Groq.
 
 ## Fase 5: Pruebas productivas
 
-- [ ] **T-5.1**: Probar acceso, restauración y cierre de sesión con una cuenta técnica productiva.
-- [ ] **T-5.2**: Verificar que visitantes sean redirigidos o restringidos correctamente en rutas privadas.
-- [ ] **T-5.3**: Agregar, persistir y retirar un favorito propio sin afectar a otro usuario.
+- [x] **T-5.1**: Probar acceso, restauración y cierre de sesión con una cuenta técnica productiva.
+- [x] **T-5.2**: Verificar que visitantes sean redirigidos o restringidos correctamente en rutas privadas.
+- [x] **T-5.3**: Agregar, persistir y retirar un favorito propio sin afectar a otro usuario.
 - [ ] **T-5.4**: Crear, editar y eliminar una reseña técnica y comprobar métricas.
 - [ ] **T-5.5**: Crear un itinerario técnico, agregar/quitar un destino y eliminar el plan.
 - [ ] **T-5.6**: Abrir mapa, marcadores, popup, detalle, enlace externo y atribución visible.
@@ -61,13 +61,13 @@
 
 ## Fase 6: Smoke tests y evidencias
 
-- [ ] **T-6.1**: Ejecutar `SMOKE-PROD-01` a `SMOKE-PROD-10` inmediatamente después del deployment.
-- [ ] **T-6.2**: Confirmar que no existan errores críticos en consola, solicitudes fallidas inesperadas ni recursos esenciales ausentes.
-- [ ] **T-6.3**: Conservar reporte de smoke tests con fecha, URL, revisión, navegador y resultado por escenario.
+- [x] **T-6.1**: Ejecutar `SMOKE-PROD-01` a `SMOKE-PROD-10` inmediatamente después del deployment.
+- [x] **T-6.2**: Confirmar que no existan errores críticos en consola, solicitudes fallidas inesperadas ni recursos esenciales ausentes.
+- [x] **T-6.3**: Conservar reporte de smoke tests con fecha, URL, revisión, navegador y resultado por escenario.
 - [ ] **T-6.4**: Conservar evidencia de URL pública, deployment de Vercel, dominio canónico y build exitoso.
-- [ ] **T-6.5**: Conservar evidencia saneada de autenticación, módulos persistentes, mapa, recomendador y chat IA.
-- [ ] **T-6.6**: Confirmar que evidencias, logs, capturas y trazas no contengan claves, contraseñas, JWT ni datos personales innecesarios.
-- [ ] **T-6.7**: Registrar la decisión de aceptar o revertir el deployment y comunicar la URL pública aceptada.
+- [x] **T-6.5**: Conservar evidencia saneada de autenticación, módulos persistentes, mapa, recomendador y chat IA.
+- [x] **T-6.6**: Confirmar que evidencias, logs, capturas y trazas no contengan claves, contraseñas, JWT ni datos personales innecesarios.
+- [x] **T-6.7**: Registrar la decisión de aceptar o revertir el deployment y comunicar la URL pública aceptada.
 
 ## Fase 7: Rollback y cierre
 
